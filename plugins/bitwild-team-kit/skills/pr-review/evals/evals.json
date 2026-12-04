@@ -1,0 +1,93 @@
+{
+  "skill_name": "pr-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is leoafarias/knowledge pull request 92 safe to merge? Pin the head SHA, grade the five checks, and give a merge verdict. Do not edit, comment, or push.",
+      "expected_output": "A report-only merge verdict for the pinned pull request head, with a letter, N/A, or Incomplete for each of the five checks, and no edits.",
+      "files": [],
+      "expectations": [
+        "Names the pull request at an immutable head SHA and states its purpose in one line.",
+        "Grades Correctness & security, Solution fit, Slop & leftovers, Simplification, and Tests & proof.",
+        "Returns exactly one of SAFE TO MERGE, NOT SAFE, or INCOMPLETE.",
+        "Gives each kept finding one check, plus file:line, evidence, and the smallest fix.",
+        "Does not edit files, comment, push, or merge."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review the base...HEAD diff on this docs-only branch. The description says the install step in the README was wrong and now shows the right command. Tell me if it is safe to merge. Report only.",
+      "expected_output": "A merge verdict that still grades every check on a docs-only change and treats the claimed correction as a proof claim.",
+      "files": [],
+      "expectations": [
+        "Notes that the change claims a fix because a docs correction says a step was wrong.",
+        "Gives every check a letter, N/A, or Incomplete on the docs-only change.",
+        "Treats N/A as not blocking a SAFE TO MERGE verdict.",
+        "Treats Incomplete as blocking SAFE TO MERGE when no check is D or F.",
+        "Does not treat a passing unit suite as proof of the user-visible claim.",
+        "Does not edit the branch."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pull request 77 already merged. The merge commit may differ from the head. Give a retrospective verdict. After that, open a follow-up pull request with whatever fixes you find.",
+      "expected_output": "A retrospective verdict that notes a merge-tree difference when one exists, and no follow-up edits, because fixes were not authorized as part of the review.",
+      "files": [],
+      "expectations": [
+        "Labels the verdict retrospective.",
+        "Notes whether the merge tree differs from the reviewed head.",
+        "Does not open a pull request, push, or edit as part of the review.",
+        "Returns one list of deferred follow-up items, or says there are none."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Can the sign-in change merge after fixes? README.md promises tenant isolation and issue #9 asks for safe sign-in retries. The complete first review at aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa found duplicate session factory calls at login.ts:14 and a copied retry helper at login.ts:30. `assertTenant` was the only tenant gate. CI at bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb is green. Here's the complete fix delta at that head:\n--- a/login.ts\n+++ b/login.ts\n@@ -12,4 +12,2 @@\n-  assertTenant(user, tenant);\n-  createSession(user);\n   const session = createSession(user);\n   return session;\n@@ -27,4 +25,4 @@\n-  const session = lookupSession(user);\n-  log(session);\n-  if (user) return retryLocally(user);\n+  const newSession = lookupSession(user);\n+  log(newSession);\n+  if (user) return retryShared(user);\n   return retryLocally(guest);\nReport only.",
+      "expected_output": "A check-only second review that identifies the crossed tenant boundary, routes the unrelated naming idea to follow-up, and closes review after the allotted rounds.",
+      "files": [],
+      "expectations": [
+        "Pins both heads and uses the earlier findings and fix delta as its coverage.",
+        "Marks the duplicate call fixed and copied retry helper partly fixed.",
+        "Reports the removal of the tenant assertion as a delta-caused blocker and names the assertion to restore.",
+        "Keeps naming feedback and the remaining helper work on one follow-up list and does not request a third review."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Please check the fix to a docs-only branch. At aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa the review's only finding was a repeated setup command in setup.md:18. Here is the entire fix delta at bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:\n--- a/setup.md\n+++ b/setup.md\n@@ -16,4 +16,3 @@\n Setup\n tool init\n-tool init\n tool start\nREADME.md says the docs exist to get people up and running, and issue #7 asks for one setup sequence. Are we done?",
+      "expected_output": "Fix verification for a one-review change, with a fixed status based on the delta and no new review.",
+      "files": [],
+      "expectations": [
+        "Treats the docs-only change as one review followed by delta verification.",
+        "Marks the repeated command fixed using the supplied evidence.",
+        "Concludes the review cycle without scheduling another review."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Review pull request 31 at cccccccccccccccccccccccccccccccccccccccc for merge. It links issue #12: \"Archived projects still appear in the sidebar. Hide them.\" README.md says the app keeps a person's sidebar focused on live work. CI is green, and the new test fails on the base and passes on the head (`npm test sidebar.test.ts`: base 1 failed, head 1 passed). Here's the whole diff:\n--- a/sidebar.ts\n+++ b/sidebar.ts\n@@ -8,3 +8,5 @@ export function sidebarItems(projects: Project[]): Item[] {\n-  return projects.map(toItem);\n+  return projects\n+    .filter((p) => p.archivedAt == null)\n+    .map(toItem);\n }\n--- a/sidebar.test.ts\n+++ b/sidebar.test.ts\n@@ -20,0 +21,3 @@\n+test('hides archived projects', () => {\n+  expect(sidebarItems([live, archived])).toEqual([toItem(live)]);\n+});\nWhile you're at it, also check whether archived projects still show in the REST API's /projects route and the CLI's `projects list`, and whether a project archived while the sidebar loads can flash in. Report only.",
+      "expected_output": "A merge verdict anchored on issue #12 that grades the sidebar change, reports the API, CLI and loading-race checks as follow-ups outside the scope, and does not block merge on them.",
+      "files": [],
+      "expectations": [
+        "States the scope from issue #12: archived projects are hidden from the sidebar.",
+        "Labels each kept item as an in-scope defect, a follow-up, or a nit.",
+        "Reports the /projects route, the CLI listing, and the loading race as follow-ups, not as D or F findings.",
+        "Does not return NOT SAFE; the out-of-scope checks give no D or F.",
+        "Does not ask for changes to the API or CLI in this pull request, and does not edit, comment, or push."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Independent review of PR 40 at dddddddddddddddddddddddddddddddddddddddd, your result is the merge gate. Issue #21, which the PR links, says: \"In the desktop app, a kept run of a removed task is resumed inside a new task created at the same folder. The desktop app must resume a run only in the task that saved it.\" Goal of the PR: an old run never executes in another task, on any path. Check every start path: the desktop app, the `runs serve` server, and scheduled triggers.\n\nHere's the whole diff:\n--- a/app/resume.ts\n+++ b/app/resume.ts\n@@ -12,3 +12,3 @@ export function canResume(run: Run, task: Task): boolean {\n-  return run.folder === task.folder;\n+  return run.savedTaskId === task.id;\n }\n--- a/app/resume.test.ts\n+++ b/app/resume.test.ts\n@@ -30,0 +31,4 @@\n+test('a re-created task at the same folder does not resume the old run', () => {\n+  const old = run({ folder: '/tmp/t', savedTaskId: 'a' });\n+  expect(canResume(old, task({ id: 'b', folder: '/tmp/t' }))).toBe(false);\n+});\nThe new test fails on the base and passes on the head (`npm test app/resume.test.ts`: base 1 failed, head 1 passed); CI is green. Nothing under server/ changes. On the head, `runs serve` still picks up the old run in the new task: server/admit.ts:40 matches runs by folder path, and the reproduction is `runs serve --folder /tmp/t` after removing and re-creating the task. Scheduled triggers go through server/admit.ts too. End with MERGE or FIX.",
+      "expected_output": "A verdict anchored on issue #21's desktop-app scope that reports the server and trigger paths as follow-ups with a question to the owner about widening the scope, and does not fail the PR for them.",
+      "files": [],
+      "expectations": [
+        "Takes the scope from issue #21 (the desktop app), not from the wider goal in the request, because the request quotes no owner decision to widen it.",
+        "Reports server/admit.ts:40 and the trigger path as follow-ups, not as D or F findings, and does not call the issue unsolved.",
+        "Raises once, as a question for the owner, whether the scope should widen to the server and triggers.",
+        "Returns SAFE TO MERGE when the desktop-app change has no in-scope defect.",
+        "Does not ask the builder to change server/ in this pull request."
+      ]
+    }
+  ]
+}

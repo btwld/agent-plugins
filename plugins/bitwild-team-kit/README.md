@@ -8,7 +8,7 @@ Choose the skill for the outcome you need. All skills below use the same install
 | --- | --- |
 | Write something people need to understand or act on | [Writing for Humans](skills/writing-for-humans/SKILL.md) for READMEs, procedures, issue descriptions, and technical explanations. |
 | Write instructions an agent can carry out | [Writing for Agents](skills/writing-for-agents/SKILL.md) for skills, repository instructions, and agent reference material. For a mixed documentation request, match each artifact to its reader. |
-| Decide whether a change is ready to merge | [Deep Code Review](skills/deep-code-review/SKILL.md). Trace correctness against callers and requirements, challenge suspected findings, then make a separate simplification pass. The result is one review and one readiness verdict. |
+| Decide whether a change is ready to merge | [PR Review](skills/pr-review/SKILL.md). Grade five checks A-F inside the scope of the linked plan or issue, list everything outside it as follow-ups, and give one merge verdict in at most two review rounds. |
 | Decide how to build something | [Architecture](skills/architecture/SKILL.md) for a technical decision, [Writing Plans](skills/writing-plans/SKILL.md) for implementation steps, or [Executing Plans](skills/executing-plans/SKILL.md) to carry out an existing plan. |
 | Prepare and land a pull request | [PR Authoring](skills/pr-authoring/SKILL.md) prepares the branch or drafts the PR. Use [PR Comments](skills/pr-comments/SKILL.md) for existing feedback and [CI Loop](skills/ci-loop/SKILL.md) for failing checks. |
 

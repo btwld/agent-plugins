@@ -12,7 +12,7 @@ questions, and decisions share one source. Delivery breakdowns assign work to
 packages. Engineering plans describe implementation. Design research planning
 and analysis of collected evidence are separate tasks. Use Writing for Humans
 for documents people act on, Writing for Agents for agent instructions, and
-Deep Code Review for final review. Preserve explicit invocation policies.
+PR Review for final review. Preserve explicit invocation policies.
 
 Keep package-specific guidance aligned with the project's resolved dependency.
 Link to upstream package guides for detail. General Dart and Flutter skills and

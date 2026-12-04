@@ -8,9 +8,9 @@ SKILLS = {
     'bitwild-team-kit': {
         'accessibility-review', 'ack', 'architecture', 'ci-loop', 'clean-sheet-review',
         'code-simplifier', 'competitive-brief', 'dart-codegen', 'dart-idioms',
-        'dartpad-examples', 'deep-code-review', 'design-critique', 'design-system',
+        'dartpad-examples', 'design-critique', 'design-system',
         'design-verification', 'executing-plans', 'flutter-setup', 'frontend-design', 'image-to-code', 'mix',
-        'noir', 'pr-authoring', 'pr-canvas', 'pr-comments', 'product-brainstorming',
+        'noir', 'pr-authoring', 'pr-canvas', 'pr-comments', 'pr-review', 'product-brainstorming',
         'reference-implementation', 'remix-flutter', 'research-synthesis', 'sbvr', 'test-audit',
         'url-to-code', 'user-research', 'ux-copy', 'ux-friction-research', 'verify',
         'visual-exploration', 'write-prd', 'write-wbs',
