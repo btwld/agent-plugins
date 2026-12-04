@@ -1,0 +1,74 @@
+[
+  {
+    "query": "Is leoafarias/knowledge pull request 92 safe to merge? Pin the head and grade the diff. Don't edit anything.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review branch cursor/fix-parser against main and tell me if I can merge it. I want a SAFE TO MERGE or NOT SAFE call.",
+    "should_trigger": true
+  },
+  {
+    "query": "Look at the base...HEAD diff for the checkout retry fix and grade correctness, security, and tests before I merge.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should I merge https://github.com/leoafarias/skills/pull/40? Grade solution fit, slop, and simplification A-F.",
+    "should_trigger": true
+  },
+  {
+    "query": "CI is green on pull request 18. Is the change actually safe to merge, or does the diff still have a defect?",
+    "should_trigger": true
+  },
+  {
+    "query": "Pull request 77 already merged. Give me a retrospective verdict and say if the merge tree differs from the head.",
+    "should_trigger": true
+  },
+  {
+    "query": "This patch claims to fix the retry bug. Prove the claim and give a merge verdict. Report only.",
+    "should_trigger": true
+  },
+  {
+    "query": "Grade this pull request's diff A-F on the five checks and say whether it can ship. Leave the branch untouched.",
+    "should_trigger": true
+  },
+  {
+    "query": "I pushed fixes to the inventory PR after your review. Check the prior findings and what changed since the reviewed SHA, and update the merge verdict.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit the health of the whole writing-for-agents folder. Grade each area. I don't have a pull request.",
+    "should_trigger": false
+  },
+  {
+    "query": "How healthy is this repository? Split it into areas and grade legacy code, docs, and tests. No merge verdict.",
+    "should_trigger": false
+  },
+  {
+    "query": "Grade packages/checkout for dead code and stale docs. Don't look at a pull request.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use code-simplifier on parser.ts. Keep the behavior and just remove the extra layer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit the checkout tests and tell me which redundant ones I can cut.",
+    "should_trigger": false
+  },
+  {
+    "query": "Prove p95 latency dropped below 40ms with a before run on main and an after run on HEAD.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft the pull request description for this branch. Don't review the code.",
+    "should_trigger": false
+  },
+  {
+    "query": "Triage the inline review comments already on pull request 12. Don't start a new review.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you help me address the review comments on PR 12? Check which threads still apply at HEAD and give me a prioritized list of fixes.",
+    "should_trigger": false
+  }
+]
