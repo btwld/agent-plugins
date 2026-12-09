@@ -10,7 +10,7 @@ description: >
 
 # PR Canvas
 
-Generate an interactive HTML review of a GitHub PR that reads like a peer walking you through what matters.
+Generate an interactive HTML review of a GitHub PR, or of a stack of PRs, that reads like a peer walking you through what matters.
 
 ## Workflow
 
@@ -22,11 +22,34 @@ Run these `gh api` calls in parallel:
 gh api repos/{owner}/{repo}/pulls/{number} --jq '{title, body, user: .user.login, state, additions, deletions, changed_files, base: .base.ref, head: .head.ref}'
 gh api repos/{owner}/{repo}/pulls/{number}/files --paginate --jq '.[] | {filename, status, additions, deletions, patch}'
 gh api repos/{owner}/{repo}/pulls/{number}/comments --jq '.[] | {user: .user.login, body, path, line}'
+gh api repos/{owner}/{repo}/pulls/{number}/reviews --jq '.[] | {user: .user.login, state}'
+gh api "repos/{owner}/{repo}/pulls/{number}/commits?per_page=100" --jq '[.[] | (.author.login // .commit.author.name)] | unique'
+gh api "repos/{owner}/{repo}/commits/{head_sha}/check-runs" --jq '[.check_runs[] | "\(.name):\(.conclusion // .status)"]'
 ```
+
+#### Stacked PRs
+
+A stack is a chain of PRs where each one targets the branch of the PR below it. Check for one when the PR's base is not the default branch, or when the user names several PRs:
+
+- Follow `base.ref` down to the default branch, and look for open PRs whose base is this PR's head branch.
+- Build one canvas for the whole stack, with one section per PR, in merge order from the bottom.
+- Each PR's diff shows only its own layer, because GitHub compares it with the PR below it. Say so under each section heading.
+- Check whether the bottom PR's diff carries commits from another open PR, and whether that PR is still needed. Say which PR must merge or close first.
+- Prefix each patch key with the PR number (for example `p187_tool_ci_verify_py`), so the same path in two PRs does not collide.
+- Note the repository's merge settings. With squash-only merges, each child PR needs a rebase onto the default branch after its parent merges.
 
 ### 2. Analyze the PR and write the body HTML
 
 Read the diffs, understand the PR, and write the `<body>` content directly as HTML. You have full creative freedom -- the goal is to explain the PR clearly to a reviewer. Use whatever structure best fits the PR.
+
+**Always include:**
+- **Author:** the PR author and any other commit authors, in the header and in each PR section.
+- **Risk:** Low, Medium or Higher, with a short reason (for example "Higher: new required CI gate"). Rank by what can break. Runtime code, required checks, public API, schemas, deletions and published links rank higher. Tests and text moves rank lower. Color it with `var(--success)`, `var(--warning)` or `var(--danger)`.
+- **Review effort:** how long a careful read takes, and which files need it.
+- **What needs you:** a callout near the top that lists the decisions the reviewer must make before approving, such as merge order, trade-offs the author accepted, or sensitive content the diff adds.
+- **CI and review state:** whether the checks pass and whether anyone has reviewed the PR.
+
+For a stack, put these in a table at the top, in merge order, with these columns: PR, title, base branch, size, author, risk and effort. Repeat the author, risk and base branch under each PR's heading.
 
 **Typical structure** (adapt as needed):
 - Header with title, PR number, author, stats
